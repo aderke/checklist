@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Карта пробелов</title>
+<meta name="description" content="Короткие чеклисты, которые показывают ваши пробелы и первый шаг по каждому.">
+<meta property="og:title" content="Карта пробелов">
+<meta property="og:description" content="Ответьте на 12 утверждений и узнайте, с чего начать.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Пробелы">
+<meta name="theme-color" content="#ffd02e">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:Onest;font-weight:100 900;font-display:swap;src:url(onest-cyrillic.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Onest;font-weight:100 900;font-display:swap;src:url(onest-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#15140f);--ink:light-dark(#17160f,#f5f2e4);--soft:light-dark(#5d5a4c,#b5b09b);--line:light-dark(#d9d5c4,#3d3a2c);--red:light-dark(#d42a1e,#ff7a6b);--sun:#ffd02e;--on:#17160f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Onest,system-ui,sans-serif;overflow-x:clip}
+.in{max-width:860px;margin:auto;padding:0 20px}
+h1,h2,h3,p{margin:0}
+h1,h2{line-height:1.08;font-weight:800;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(25px,5vw,34px)}
+button{font:inherit;color:inherit;cursor:pointer;min-height:44px}
+:focus-visible{outline:3px solid #2f6bff;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--sun);color:var(--on);padding:24px 0 30px}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+nav button{border:2px solid var(--on);border-radius:24px;background:none;padding:6px 16px;font-weight:600;font-size:15px}
+nav button[aria-pressed=true]{background:var(--on);color:var(--sun)}
+h1{font-size:clamp(32px,7.5vw,50px)}
+.lead{margin-top:10px;max-width:56ch}
+#map{margin-top:24px;display:grid;gap:14px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:end;font-weight:600}
+.row small{font-size:14px;font-weight:400}
+.cells{grid-column:1/-1;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px}
+.cells button{height:48px;border:2px solid var(--on);border-radius:6px;background:none;padding:0;font-weight:800;font-size:18px;color:var(--on);transition:background .15s}
+.cells .yes{background:var(--on);color:var(--sun)}
+.cells .part{background:linear-gradient(to top,var(--on) 50%,transparent 50%)}
+.cells .no{background:#fff;color:#c3200f;border-color:#c3200f}
+</style>
+<header><div class="in">
+  <nav id="tabs" aria-label="Темы"></nav>
+  <h1 id="title"></h1>
+  <p class="lead" id="lead"></p>
+  <div id="map" aria-label="Карта ответов"></div>
+</div></header>
+
+<style>
+main.in{padding-top:34px;padding-bottom:10px}
+section+section{margin-top:38px}
+section h2{margin-bottom:6px}
+.q{padding:18px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:12px 24px;align-items:center}
+.q p{font-size:17px}
+.ans{display:grid;grid-template-columns:2fr 3fr 2fr;gap:6px}
+.ans button{border:2px solid var(--line);border-radius:8px;background:none;font-weight:600;font-size:15px;padding:0 4px}
+.ans button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.ans button.no[aria-pressed=true]{background:var(--red);border-color:var(--red)}
+@media(max-width:680px){.q{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main class="in" id="list"></main>
+
+<style>
+#res{border-top:6px solid var(--sun);margin-top:40px;padding:34px 0 44px}
+#sum{margin:8px 0 18px;color:var(--soft);max-width:60ch}
+#steps{list-style:none;margin:0;padding:0}
+#steps li{padding:16px 0;border-bottom:1px solid var(--line)}
+#steps b{display:block;font-size:17px;line-height:1.35}
+#steps em{font-style:normal;font-weight:600;font-size:14px;color:var(--soft)}
+#steps em.no{color:var(--red)}
+#steps p{margin-top:4px;max-width:64ch}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.acts button{border:2px solid var(--ink);border-radius:8px;background:none;padding:8px 18px;font-weight:600}
+.acts #copy{background:var(--sun);border-color:var(--sun);color:var(--on)}
+#out{width:100%;margin-top:14px;min-height:150px;font:16px/1.4 inherit;padding:12px;border:2px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+#msg{min-height:24px;margin-top:10px;font-size:15px}
+footer.in{color:var(--soft);font-size:14px;padding-bottom:40px}
+[hidden]{display:none!important}
+</style>
+<div id="res"><div class="in">
+  <h2 id="rt"></h2>
+  <p id="sum" aria-live="polite"></p>
+  <ol id="steps"></ol>
+  <div class="acts" id="acts">
+    <button id="copy">Скопировать результат</button>
+    <button id="reset">Начать заново</button>
+    <button id="undo" hidden>Вернуть ответы</button>
+  </div>
+  <p id="msg" role="status"></p>
+  <textarea id="out" hidden readonly aria-label="Текст результата"></textarea>
+</div></div>
+<style>
+#pin{background:var(--sun);color:var(--on);padding:30px 0 34px;margin-bottom:24px}
+#pin p{margin-top:8px;max-width:60ch}
+#pin .acts{margin-top:18px}
+#pin button{border-color:var(--on)}
+#pin #install{background:var(--on);color:var(--sun)}
+</style>
+<div id="pin"><div class="in">
+  <h2 id="pt">Закрепите на главном экране</h2>
+  <p id="how"></p>
+  <div class="acts">
+    <button id="install" hidden>Установить</button>
+    <button id="share">Поделиться чеклистом</button>
+  </div>
+  <p id="smsg" role="status"></p>
+</div></div>
+<footer class="in">Ответы хранятся только в этом браузере, автор страницы их не видит.</footer>
+
+<script>
+{
+/* ЧЕКЛИСТЫ. id темы попадает в ссылку: страница#money.
+   Каждый пункт: [утверждение, что сделать, если это пробел]. */
+const LISTS=[
+{id:'security',tab:'Безопасность',title:'Насколько защищены ваши аккаунты?',lead:'12 утверждений о паролях, устройствах и мошенниках. Отвечайте как есть сейчас.',areas:[
+ ['Пароли и вход',[
+  ['У моей почты отдельный пароль, которого больше нигде нет','Смените пароль почты первым: через неё восстанавливают доступ почти ко всем остальным сервисам.'],
+  ['Пароли хранятся в менеджере паролей, а не в заметках','Включите менеджер, встроенный в телефон или браузер, и перенесите туда 5 самых важных паролей.'],
+  ['На почте и в банке включён вход в два шага','Откройте настройки безопасности почты и включите подтверждение через приложение или ключ доступа.'],
+  ['Резервные коды для входа лежат не только в телефоне','Скачайте резервные коды почты, распечатайте и положите к документам.']]],
+ ['Телефон и компьютер',[
+  ['Обновления ставятся автоматически','Включите автообновление системы и приложений: оно закрывает уже известные уязвимости.'],
+  ['Экран блокируется сам, уведомления не показывают коды','Поставьте автоблокировку на 1 минуту и скройте текст уведомлений на заблокированном экране.'],
+  ['Я смогу найти или стереть потерянный телефон','Включите поиск устройства и один раз проверьте его с другого компьютера.'],
+  ['Есть копия фото и документов, и я проверял, что она открывается','Настройте резервное копирование и попробуйте открыть из копии один файл.']]],
+ ['Мошенники',[
+  ['Я не вхожу в банк по ссылкам из писем и сообщений','Сохраните адрес банка в закладки или заходите только через приложение.'],
+  ['Я никому не называю коды из SMS, даже «сотруднику банка»','Запомните правило: если просят код, кладите трубку и сами звоните по номеру с карты.'],
+  ['Я знаю, как быстро заблокировать карту','Найдите блокировку в приложении банка и сохраните телефон банка в контактах.'],
+  ['В семье есть способ проверить просьбу «срочно пришли деньги»','Договоритесь о кодовом слове или правиле всегда перезванивать на знакомый номер.']]]]},
+{id:'money',tab:'Финансы',title:'Что вы знаете о своих деньгах?',lead:'12 утверждений об учёте, запасе и решениях. Суммы вводить не нужно.',areas:[
+ ['Общая картина',[
+  ['Я знаю, сколько трачу в месяц, с точностью примерно до 10%','Возьмите выписку за последние 3 месяца, сложите расходы и разделите на 3.'],
+  ['Я могу перечислить все свои платные подписки','Просмотрите списания за месяц и отмените то, чем давно не пользуетесь.'],
+  ['Я знаю сумму всех долгов и ставку по каждому','Запишите каждый долг: остаток, ставка, платёж. Начните с самой высокой ставки.'],
+  ['Есть один список всех счетов, вкладов и карт','Составьте список без паролей и номеров карт: банк, тип счёта, зачем он нужен.']]],
+ ['Запас',[
+  ['Запаса хватит хотя бы на 3 месяца обычных расходов','Начните с цели в один месяц расходов, потом увеличивайте.'],
+  ['Деньги откладываются автоматически','Настройте автоперевод на день после зарплаты, пусть даже небольшой.'],
+  ['Запас лежит отдельно от карты на каждый день','Откройте отдельный счёт, с которого деньги можно снять без потерь.'],
+  ['Крупные ежегодные расходы запланированы заранее','Сложите страховки, налоги, отпуск и подарки за год и разделите на 12.']]],
+ ['Решения',[
+  ['Я могу объяснить, чем вклад отличается от инвестиций','Разберите на примере: где возврат суммы обещан, а где стоимость может упасть.'],
+  ['Я знаю, какие комиссии плачу банку и брокеру','Откройте тарифы своих счетов и выпишите все регулярные комиссии.'],
+  ['Кредитную карту я гашу полностью или не пользуюсь ею','Проверьте, включено ли погашение полной суммы, а не минимального платежа.'],
+  ['У меня есть финансовая цель с суммой и датой','Запишите одну цель: сколько, к какому числу и сколько откладывать в месяц.']]]]},
+{id:'interview',tab:'Собеседование',title:'Готовы ли вы к собеседованию?',lead:'12 утверждений о компании, вашем опыте и самой встрече. Пройдите за пару дней до неё.',areas:[
+ ['Компания и роль',[
+  ['Я могу в двух фразах объяснить, чем занимается компания','Прочитайте сайт компании и перескажите своими словами вслух.'],
+  ['Я понимаю, какую задачу должен решить новый сотрудник','Выпишите из вакансии 3 главные задачи и спросите рекрутера, какая важнее.'],
+  ['На каждое требование вакансии у меня есть ответ','Сделайте два столбца: требование и ваш пример. Пустые строки и есть пробелы.'],
+  ['Я знаю, с кем буду говорить и какой будет формат','Уточните у рекрутера роль собеседника, длительность и будет ли практическое задание.']]],
+ ['Мой опыт',[
+  ['Рассказ о себе занимает не больше двух минут','Запишите рассказ на диктофон и оставьте только то, что связано с вакансией.'],
+  ['Есть 3 истории: ситуация, мои действия, результат','Начните с одной истории и обязательно закончите её измеримым итогом.'],
+  ['Я спокойно могу рассказать об ошибке и выводах из неё','Выберите настоящую ошибку и добавьте, что вы с тех пор делаете иначе.'],
+  ['Я знаю, как объяснить, почему меняю работу','Сформулируйте, к чему вы идёте, без критики прошлого работодателя.']]],
+ ['Сама встреча',[
+  ['Я знаю свою желаемую зарплату и нижнюю границу','Посмотрите вилки в похожих вакансиях и запишите две цифры.'],
+  ['Готовы 3 вопроса работодателю','Спросите, как оценят результат за первые 3 месяца: это показывает реальные ожидания.'],
+  ['Связь, камера или дорога проверены заранее','Сделайте пробный звонок или постройте маршрут с запасом 20 минут.'],
+  ['Я репетировал ответы вслух с другим человеком','Попросите знакомого задать 5 вопросов по вакансии и дать отзыв.']]]]}
+];
+
+const $=i=>document.getElementById(i),KEY='gapmap-v1';
+const NAMES={yes:'Да',part:'Частично',no:'Нет'},MARK={no:'×'};
+let all={},undo=null,cur;
+try{all=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(all))}catch(e){}};
+const plural=(n,a,b,c)=>{const d=n%10,h=n%100;return n+' '+(d==1&&h!=11?a:d>1&&d<5&&(h<12||h>14)?b:c)};
+const gapWord=n=>plural(n,'пробел','пробела','пробелов');
+const got=()=>all[cur.id]||(all[cur.id]={});
+const items=()=>cur.areas.flatMap(([area,qs],a)=>qs.map(([t,fix],i)=>({id:a+'-'+i,area,t,fix,v:got()[a+'-'+i]})));
+const gaps=()=>{const x=items();return[...x.filter(q=>q.v=='no'),...x.filter(q=>q.v=='part')]};
+
+function open(){
+  cur=LISTS.find(l=>'#'+l.id==location.hash)||cur||LISTS[0];
+  undo=null;
+  $('tabs').innerHTML=LISTS.map(l=>`<button id="tab-${l.id}" data-go="${l.id}" aria-pressed="${l==cur}">${l.tab}</button>`).join('');
+  $('title').textContent=cur.title;$('lead').textContent=cur.lead;
+  $('list').innerHTML=cur.areas.map(([area,qs],a)=>`<section><h2>${area}</h2>${qs.map(([t],i)=>`<div class="q" id="q-${a}-${i}"><p id="t-${a}-${i}">${t}</p><div class="ans" role="group" aria-labelledby="t-${a}-${i}">${Object.keys(NAMES).map(v=>`<button class="${v}" id="b-${a}-${i}-${v}" data-q="${a}-${i}" data-v="${v}">${NAMES[v]}</button>`).join('')}</div></div>`).join('')}</section>`).join('');
+  note('');draw();
+}
+function note(t){$('msg').textContent=t;$('out').hidden=true}
+function draw(){
+  const x=items(),done=x.filter(q=>q.v).length,g=gaps(),full=done==x.length;
+  $('map').innerHTML=cur.areas.map(([area],a)=>{
+    const r=x.filter(q=>q.id.startsWith(a+'-')),d=r.filter(q=>q.v).length,n=r.filter(q=>q.v=='no'||q.v=='part').length;
+    return `<div class="row"><span>${area}</span><small>${!d?'нет ответов':n?gapWord(n):d==r.length?'всё в порядке':'пока без пробелов'}</small><div class="cells">${r.map(q=>`<button id="c-${q.id}" class="${q.v||''}" data-to="${q.id}" aria-label="${q.t}: ${NAMES[q.v]||'нет ответа'}">${MARK[q.v]||''}</button>`).join('')}</div></div>`}).join('');
+  document.querySelectorAll('.ans button').forEach(b=>b.setAttribute('aria-pressed',got()[b.dataset.q]==b.dataset.v));
+  $('rt').textContent=full&&!g.length?'Пробелов не нашлось':'С чего начать';
+  $('sum').textContent=!done?'Ответьте на утверждения выше, и здесь появятся ваши пробелы и первый шаг по каждому.'
+    :(full?'':`Отвечено ${done} из ${x.length}. `)+(g.length?`Найдено: ${gapWord(g.length)}. Сначала идут те, где вы ответили «Нет».`:full?'Вернитесь к чеклисту через несколько месяцев: ситуация меняется.':'Пока всё в порядке.');
+  $('steps').innerHTML=g.map(q=>`<li><em class="${q.v}">${q.v=='no'?'Пробел':'Частично'} · ${q.area}</em><b>${q.t}</b><p>${q.fix}</p></li>`).join('');
+  $('copy').hidden=$('reset').hidden=!done;$('undo').hidden=!undo;
+}
+document.addEventListener('click',async e=>{
+  const b=e.target.closest('button');if(!b)return;
+  const d=b.dataset;
+  if(d.go){if(location.hash=='#'+d.go)return;location.hash=d.go;cur=LISTS.find(l=>l.id==d.go);open();$('tab-'+d.go).focus()}
+  else if(d.to){const still=matchMedia('(prefers-reduced-motion:reduce)').matches;$('q-'+d.to).scrollIntoView({behavior:still?'auto':'smooth',block:'center'});$('b-'+d.to+'-yes').focus({preventScroll:true})}
+  else if(d.q){const a=got();if(a[d.q]==d.v)delete a[d.q];else a[d.q]=d.v;undo=null;save();note('');draw()}
+  else if(b.id=='reset'){undo=all[cur.id];all[cur.id]={};save();draw();note('Ответы по этой теме очищены.')}
+  else if(b.id=='undo'){all[cur.id]=undo;undo=null;save();draw();note('Ответы возвращены.')}
+  else if(b.id=='install'&&ask){const a=ask;ask=null;b.hidden=true;a.prompt()}
+  else if(b.id=='share'){
+    const url=location.href.split(/[?#]/)[0]+'#'+cur.id;
+    if(navigator.share){try{await navigator.share({title:cur.title,url})}catch(err){}}
+    else try{await navigator.clipboard.writeText(url);$('smsg').textContent='Ссылка на этот чеклист скопирована.'}catch(err){$('smsg').textContent=url}
+  }
+  else if(b.id=='copy'){
+    const g=gaps(),x=items(),n=x.filter(q=>q.v).length;
+    const t=`${cur.title}\nОтвечено ${n} из ${x.length}, найдено: ${gapWord(g.length)}\n\n`+g.map(q=>`${q.v=='no'?'Нет':'Частично'}: ${q.t}\nШаг: ${q.fix}`).join('\n\n');
+    try{await navigator.clipboard.writeText(t);note('Скопировано. Можно вставить в заметки или сообщение.')}
+    catch(err){note('Выделите текст ниже и скопируйте его.');$('out').value=t;$('out').hidden=false;$('out').select()}
+  }
+});
+/* Установка на телефон */
+let ask=null;
+const app=()=>matchMedia('(display-mode:standalone)').matches||navigator.standalone;
+const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform=='MacIntel'&&navigator.maxTouchPoints>1);
+function pin(){
+  $('install').hidden=!ask||app();
+  $('pt').textContent=app()?'Поделитесь с другими':'Закрепите на главном экране';
+  $('how').textContent=app()?'По ссылке откроется этот же чеклист. Ваши ответы в ней не передаются.'
+    :ask?'Чеклисты будут открываться с иконки, даже без интернета.'
+    :ios?'Откройте страницу в Safari, нажмите «Поделиться», затем «На экран „Домой“». Лучше сделать это до ответов: в закреплённую версию они могут не перенестись.'
+    :'Откройте меню браузера и выберите «Добавить на главный экран» или «Установить приложение».';
+}
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;pin()});
+addEventListener('appinstalled',()=>{ask=null;pin();$('smsg').textContent='Готово, иконка появится среди приложений.'});
+pin();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+addEventListener('hashchange',()=>{if(location.hash!='#'+cur.id)open()});
+open();
+}
+</script>
+</body>
+</html>
