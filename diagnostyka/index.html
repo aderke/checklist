@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<title>Діагностика системи залучення клієнтів</title>
+<meta name="claude:search" content="Діагностичний тест для експертів українською: 20 тверджень у 5 кроках за зонами бізнесу, відповіді «Так» або «Ні». Наприкінці звіт-дашборд з індексом системності, смугами по зонах, пріоритетною зоною і формою заявки на аудит. Світлий стиль liquid glass: напівпрозорі скляні панелі на м'якому кольоровому тлі. Інші назви: квіз, self-assessment, wizard, PWA.">
+<meta name="description" content="20 критеріїв, 5 зон бізнесу, 10–15 хвилин. Оцінка кожної зони, пріоритетна точка зростання та рекомендований перший крок.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Діагностика системи залучення клієнтів для експертів">
+<meta property="og:description" content="20 критеріїв, 5 зон бізнесу, 10–15 хвилин. Звіт одразу після проходження.">
+<meta property="og:image" content="https://aderke.github.io/checklist/diagnostyka/og.png">
+<meta property="og:url" content="https://aderke.github.io/checklist/diagnostyka/">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Діагностика">
+<meta name="theme-color" content="#edf3fb">
+<style>
+@font-face{font-family:Onest;font-weight:100 900;font-display:swap;src:url(onest-cyrillic.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Onest;font-weight:100 900;font-display:swap;src:url(onest-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122}
+:root{color-scheme:light;--ink:#18202b;--soft:#4f5e70;--line:rgba(24,32,43,.12);--cta:#2a55e0;--ok:#3a9a62;--mid:#cf9612;--bad:#d14f3d;--track:rgba(24,32,43,.08)}
+:root[data-theme]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:90px;-webkit-text-size-adjust:100%;background:#edf3fb}
+body{margin:0;color:var(--ink);font:16px/1.55 Onest,system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow-x:clip;min-height:100vh}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(42% 36% at 10% 6%,#bcdcff 0,#bcdcff00 72%),radial-gradient(36% 32% at 92% 16%,#ffd8c4 0,#ffd8c400 72%),radial-gradient(46% 40% at 84% 88%,#c4efde 0,#c4efde00 72%),radial-gradient(40% 34% at 6% 84%,#fff0b3 0,#fff0b300 72%),linear-gradient(165deg,#f6f9ff,#e9f0f9)}
+.glass{background:rgba(255,255,255,.46);-webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);border:1px solid rgba(255,255,255,.75);box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(255,255,255,.35),0 12px 32px rgba(32,52,90,.1);border-radius:30px}
+.pad{padding:clamp(22px,4.5vw,44px)}
+.in{max-width:1000px;margin:auto;padding-inline:max(16px,env(safe-area-inset-left,0px))}
+h1,h2,h3,p{margin:0}h1,h2{line-height:1.08;letter-spacing:-.02em;font-weight:700;text-wrap:balance}
+h2{font-size:clamp(26px,4.6vw,36px)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border:0;border-radius:999px;background:linear-gradient(180deg,#4f78f6,#2449d4);color:#fff;font-weight:600;font-size:17px;text-decoration:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 8px 22px rgba(42,85,224,.28)}
+.btn:disabled{opacity:.4;cursor:default;box-shadow:none}
+.ghost{min-height:48px;padding:0 20px;border:1px solid rgba(255,255,255,.85);border-radius:999px;background:rgba(255,255,255,.6);font-weight:600;box-shadow:inset 0 1px 0 #fff,0 4px 12px rgba(32,52,90,.08)}
+.link{background:none;border:0;padding:0;min-height:44px;text-decoration:underline;text-underline-offset:3px;color:inherit}
+:focus-visible{outline:3px solid var(--cta);outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+footer{padding:30px 0 40px;color:var(--soft);font-size:15px}
+footer .in{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between}
+footer p{max-width:52ch}footer nav{display:flex;gap:20px}footer a{color:inherit}
+dialog{max-width:640px;width:calc(100% - 32px);padding:0;color:var(--ink);background:rgba(255,255,255,.82)}
+dialog::backdrop{background:rgba(30,45,70,.25);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+dialog .in{padding:28px 26px}dialog h2{font-size:26px;margin-bottom:12px}dialog h3{font-size:17px;margin-top:16px}dialog p{margin-top:4px}
+#cookie{position:fixed;inset:auto 12px 12px;max-width:620px;margin:auto;padding:16px 18px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;z-index:5;border-radius:24px}
+#cookie p{flex:1 1 260px;font-size:15px}
+
+.hero{padding:clamp(16px,4vw,48px) 0 0}
+.hero-p{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:30px 50px;align-items:center}
+.hero h1{font-size:clamp(34px,6vw,52px)}
+.hero .sub{margin-top:16px;font-size:18px;color:var(--soft);max-width:46ch}
+.hero .btn{margin-top:28px}
+.hero .note{margin-top:14px;font-size:15px;color:var(--soft)}
+.card{background:rgba(255,255,255,.72);border:1px solid #fff;border-radius:24px;padding:22px 22px 18px;box-shadow:0 14px 34px rgba(32,52,90,.12)}
+.card .k{font-size:14px;color:var(--soft)}.card .big{font-size:56px;font-weight:700;line-height:1;margin:4px 0 16px}
+.card small{display:block;margin-top:12px;font-size:13px;color:var(--soft)}
+.bars{display:grid;gap:12px}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;font-size:15px}
+.bar i{grid-column:1/-1;height:10px;border-radius:5px;background:var(--track);overflow:hidden;display:block}
+.bar i b{display:block;height:100%;border-radius:5px;transition:width .3s;box-shadow:inset 0 1px 0 rgba(255,255,255,.45)}
+.method{padding:clamp(16px,3vw,28px) 0 clamp(30px,5vw,56px)}
+.method .lead{margin-top:14px;max-width:62ch;font-size:17px}
+.zones{list-style:none;padding:0;margin:26px 0;display:grid;gap:10px}
+.zones li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:2px 14px;padding:16px 18px;border-radius:20px;background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.85)}
+.zones .n{font-size:28px;font-weight:700;line-height:1;grid-row:span 2;color:var(--cta)}
+.zones b{font-size:18px}.zones span{color:var(--soft);grid-column:2}.zones em{font-style:normal;color:var(--soft);font-size:14px;grid-row:1;grid-column:3}
+.rule{background:rgba(255,246,214,.7);border:1px solid #fff;border-radius:20px;padding:18px 20px;max-width:70ch}
+.method .btn{margin-top:26px}
+@media(max-width:760px){.hero-p{grid-template-columns:minmax(0,1fr)}}
+
+.top{position:sticky;top:0;z-index:3;padding:14px 0 12px;border-radius:0;border-width:0 0 1px}
+.top p{display:flex;justify-content:space-between;gap:12px;font-size:15px;color:var(--soft)}
+.top p b{color:var(--ink)}
+.prog{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin-top:8px}
+.prog i{height:7px;border-radius:4px;background:var(--track);overflow:hidden}
+.prog b{display:block;height:100%;background:linear-gradient(90deg,#4f78f6,#2449d4);transition:width .3s}
+.step{padding:28px 0 20px}
+.step .zl{margin-top:10px;color:var(--soft);font-size:17px;max-width:60ch}
+.step .hint{margin-top:14px;font-size:15px;color:var(--soft)}
+.qs{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:14px}
+.qs li{border-radius:26px;padding:20px;display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:14px 24px;align-items:center;transition:box-shadow .2s}
+.qs li.done{box-shadow:inset 0 1px 0 #fff,0 0 0 2px rgba(42,85,224,.18),0 12px 32px rgba(32,52,90,.1)}
+.qs .c{font-size:14px;color:var(--soft)}
+.qs p{font-size:17px;line-height:1.45;margin-top:2px}
+.yn{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.yn button{min-height:52px;border:1px solid rgba(255,255,255,.9);border-radius:999px;background:rgba(255,255,255,.62);font-weight:600;font-size:17px;box-shadow:inset 0 1px 0 #fff,0 3px 10px rgba(32,52,90,.07)}
+.yn button[aria-pressed=true]{background:linear-gradient(180deg,#2f3a49,#18202b);border-color:#18202b;color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
+.nav{position:sticky;bottom:0;z-index:3;margin-top:26px;padding:12px 0 max(12px,env(safe-area-inset-bottom,0px));border-radius:0;border-width:1px 0 0}
+.nav .in{display:flex;gap:12px;align-items:center}
+.nav .btn{margin-left:auto}
+.nav small{color:var(--soft);font-size:14px;flex:1;text-align:right}
+@media(max-width:640px){.qs li{grid-template-columns:minmax(0,1fr)}.nav small{display:none}}
+
+.calc{min-height:70vh;display:grid;place-items:center;text-align:center;padding:40px 16px}
+.calc .glass{padding:40px 34px}
+.calc h2{font-size:clamp(24px,4vw,32px);margin-bottom:26px}
+.eq{display:flex;gap:10px;justify-content:center;align-items:end;height:90px}
+.eq i{width:22px;border-radius:8px 8px 4px 4px;background:linear-gradient(180deg,#6f92f8,#2449d4);animation:eq 1.1s ease-in-out infinite alternate}
+.eq i:nth-child(2){animation-delay:.15s}.eq i:nth-child(3){animation-delay:.3s}.eq i:nth-child(4){animation-delay:.45s}.eq i:nth-child(5){animation-delay:.6s}
+@keyframes eq{from{height:18%}to{height:100%}}
+@media (prefers-reduced-motion:reduce){.eq i{height:60%}}
+
+.res{padding:clamp(16px,4vw,44px) 0 0}
+.res-p{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:24px 50px;align-items:end}
+.res .k{color:var(--soft);font-size:15px}
+.res .idx{font-size:clamp(76px,16vw,124px);font-weight:700;line-height:.95;letter-spacing:-.04em;background:linear-gradient(180deg,#2b3646,#18202b);-webkit-background-clip:text;background-clip:text;color:transparent}
+.res .pts{font-size:18px;margin-top:6px;color:var(--soft)}
+.res h1{font-size:clamp(28px,4.6vw,42px)}
+.res .rec{margin-top:12px;font-size:18px;color:var(--soft);max-width:48ch}
+.sec{padding:18px 0 0}
+.prof{margin-top:22px;display:grid;gap:18px}
+.prof .bar{font-size:17px}.prof .bar span:last-of-type{color:var(--soft);font-size:15px}
+.prof .bar i{height:14px;border-radius:7px}
+.prof .bar em{font-style:normal;font-weight:700;color:var(--ink)}
+.pri{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 40px}
+.pri .lab{grid-column:1/-1}
+.pri .lab span{font-size:15px;color:var(--soft)}
+.pri h2{margin-top:4px}
+.pri .lab p{margin-top:10px;max-width:70ch}
+.pri h3{font-size:15px;color:var(--soft);font-weight:600;margin-bottom:6px}
+.pri .lab .tag{display:inline-block;margin-top:10px;padding:4px 12px;border-radius:999px;font-size:14px;font-weight:600;color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
+.others{margin:16px 6px 0;color:var(--soft)}
+.concl{font-size:clamp(20px,3vw,26px);line-height:1.35;font-weight:600;max-width:40ch;border-left:4px solid var(--cta);padding-left:20px;margin:34px 6px 10px}
+@media(max-width:760px){.res-p,.pri{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.prof .bar{grid-template-columns:minmax(0,1fr);gap:2px}.prof .bar span:first-child{font-weight:600}}
+
+.offer{padding:22px 0 0}
+.offer .glass>p{margin-top:14px;max-width:62ch;font-size:17px}
+.args{list-style:none;padding:0;margin:26px 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.args li{background:rgba(255,255,255,.6);border:1px solid rgba(255,255,255,.9);border-radius:22px;padding:18px;font-size:16px}
+.args b{display:block;font-size:28px;line-height:1;margin-bottom:8px;color:var(--cta)}
+.cta-line{font-size:19px;font-weight:600;margin-top:8px}
+.offer .btn{margin-top:16px}
+@media(max-width:760px){.args{grid-template-columns:minmax(0,1fr)}}
+form{display:grid;gap:18px;max-width:640px;margin-top:22px}
+label,.lg{font-weight:600;font-size:16px}
+.f{display:grid;gap:6px}
+.f input:not([type=radio]):not([type=checkbox]),.f select,.f textarea{width:100%;min-height:52px;padding:10px 16px;border:1px solid rgba(255,255,255,.95);border-radius:16px;background:rgba(255,255,255,.7);font-size:16px;box-shadow:inset 0 1px 3px rgba(32,52,90,.08)}
+.f textarea{min-height:96px;resize:vertical}
+.f [aria-invalid=true]{border-color:var(--bad);box-shadow:0 0 0 1px var(--bad)}
+.err{color:#b3392a;font-size:15px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{font-weight:500;display:flex;align-items:center;gap:8px;min-height:48px;padding:0 18px;border:1px solid rgba(255,255,255,.95);border-radius:999px;background:rgba(255,255,255,.6);cursor:pointer}
+.opts input{width:20px;height:20px;accent-color:var(--cta);margin:0}
+.opts label:has(input:checked){border-color:var(--cta);box-shadow:0 0 0 1px var(--cta)}
+.consent{display:flex;gap:12px;align-items:flex-start;font-weight:400}
+.consent input{width:22px;height:22px;margin-top:3px;flex:none;accent-color:var(--cta)}
+.consent .link{min-height:0;display:inline}
+.sent{padding:clamp(20px,6vw,64px) 0}
+.sent h1{font-size:clamp(34px,6vw,50px)}
+.sent p{margin-top:14px;font-size:18px;max-width:56ch}
+.sent .demo{font-size:15px;color:var(--soft)}
+.again{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding:22px 16px 10px}
+</style>
+</head>
+<body>
+<main id="app"><div class="in" style="padding-block:60px">Завантаження…</div></main>
+
+<footer><div class="in">
+  <p>Вікторія Мальцева — експертка з нейромаркетингу та продажів, понад 20 років у бізнесі.</p>
+  <nav><button class="link" id="open-privacy">Політика конфіденційності</button><a id="f-insta" href="#" hidden>Instagram</a></nav>
+</div></footer>
+
+<dialog id="privacy" class="glass" aria-labelledby="pv-t"><div class="in">
+  <h2 id="pv-t">Політика конфіденційності</h2>
+  <p>Ця сторінка пояснює, які дані збирає діагностика і як вони використовуються.</p>
+  <h3>Що збираємо</h3>
+  <p>Дані з форми заявки: ім'я, нік в Instagram, Telegram або телефон, email, ніша, кількість клієнтів, середній чек і ваш запит. Разом із заявкою передаються відповіді та результати діагностики, UTM-мітки та час заявки.</p>
+  <h3>Відповіді тесту</h3>
+  <p>Під час проходження відповіді зберігаються у вашому браузері, щоб ви могли продовжити тест пізніше. Після завершення бали та відповіді зберігаються для статистики анонімно: без імені та контактів. Контактні дані з'являються лише тоді, коли ви надсилаєте заявку.</p>
+  <h3>Навіщо</h3>
+  <p>Щоб зв'язатися з вами, узгодити час аудиту та підготуватися до нього. Дані не продаються і не передаються третім особам для реклами.</p>
+  <h3>Аналітика</h3>
+  <p>Google Analytics і Meta Pixel завантажуються лише після вашої згоди на cookie. Вони допомагають оцінювати ефективність реклами та публікацій.</p>
+  <h3>Ваші права</h3>
+  <p>Ви можете попросити показати, виправити або видалити ваші дані, написавши авторці в Instagram або Telegram.</p>
+  <p style="margin-top:20px"><button class="btn" id="close-privacy">Зрозуміло</button></p>
+</div></dialog>
+
+<div id="cookie" class="glass" hidden role="region" aria-label="Cookie">
+  <p>Ми використовуємо cookie для аналітики та оцінки реклами лише з вашої згоди.</p>
+  <button class="btn" id="ck-yes" style="min-height:48px">Прийняти</button>
+  <button class="ghost" id="ck-no">Лише необхідні</button>
+</div>
+
+<template id="t-intro">
+<section class="hero"><div class="in"><div class="hero-p glass pad">
+  <div>
+    <h1 tabindex="-1">Діагностика системи залучення клієнтів для експертів</h1>
+    <p class="sub">20 критеріїв, 5 зон бізнесу, 10–15 хвилин. Ви отримаєте оцінку кожної зони, визначите пріоритетну точку зростання та рекомендований перший крок.</p>
+    <button class="btn" data-act="start">Почати діагностику</button>
+    <p class="note">Безкоштовно · Звіт одразу після проходження · Без реєстрації</p>
+  </div>
+  <div class="card" aria-label="Приклад звіту">
+    <p class="k">Індекс системності</p>
+    <p class="big">45 %</p>
+    <div class="bars" id="demo-bars"></div>
+    <small>Приклад звіту</small>
+  </div>
+</div></div></section>
+<section class="method"><div class="in"><div class="glass pad">
+  <h2>Як влаштована діагностика</h2>
+  <p class="lead">Стабільний потік клієнтів забезпечує не окремий інструмент, а система, у якій кожен елемент підсилює інші. Діагностика оцінює п'ять зон бізнесу за чотирма критеріями в кожній.</p>
+  <ol class="zones" id="zone-list"></ol>
+  <p class="rule"><b>Правило відповідей.</b> Відповідайте «Так» лише тоді, коли твердження повністю відповідає вашій поточній ситуації. За наявності сумнівів обирайте «Ні» — це зробить результат точнішим.</p>
+  <button class="btn" data-act="start">Перейти до тесту</button>
+</div></div></section>
+</template>
+
+
+
+
+
+<script>
+{
+/* ===== НАЛАШТУВАННЯ ===== */
+const CONFIG={
+  endpoint:'',   // URL веб-застосунку Google Apps Script (див. README). Порожньо = тестовий режим
+  instagram:'',  // https://www.instagram.com/...
+  calendar:'',   // посилання Calendly / Cal.com, якщо обрано запис через календар
+  ga:'',         // ID Google Analytics 4, напр. G-XXXXXXX
+  pixel:'',      // ID Meta Pixel
+  checks:['до 50 $','50–150 $','150–500 $','понад 500 $'] // діапазони середнього чека [уточнити]
+};
+
+/* ===== МЕТОДИКА ===== */
+const Z=[
+ {n:'Бізнес-модель',what:'Квадрат продажів: що, кому, як і де ви продаєте',lead:'Фундамент бізнесу: що, кому, як і де ви продаєте. Решта елементів системи спирається на цю зону.',q:[
+  'ЩО: я можу одним реченням сказати, яку проблему клієнта вирішує мій основний продукт і який результат він дає.',
+  'КОМУ: у мене є детальний портрет ідеального клієнта, складений за розмовами з реальними людьми, а не віртуально (за здогадками чи за допомогою нейромереж).',
+  'ЯК: я знаю, який спосіб продажу найкраще працює в моїй ніші.',
+  'ДЕ: я знаю, в яких соцмережах і на яких майданчиках «живуть» мої ідеальні клієнти, і працюю саме там.'],
+  risk:'Маркетинг без чіткого адресата: контент і реклама звернені «до всіх», приходять нецільові клієнти, частішають запити на знижку. Продукт сформульовано абстрактно («консультації», «супровід»). Інші зони не мають опори.',
+  step:'Сформулювати відповіді на чотири питання Квадрата продажів. Почати з портрета клієнта на основі розмов із реальними людьми з аудиторії.'},
+ {n:'Стратегія та управління',what:'Цілі, продуктова лінійка, робота з показниками, фокус',lead:'Наявність цілі, обраної моделі розвитку та регулярного контролю показників.',q:[
+  'У мене є ціль на найближчі 3 місяці в цифрах: скільки клієнтів і на який продукт я хочу залучити.',
+  'У мене є зрозуміла лінійка продуктів: я знаю, що можу запропонувати клієнту після першого результату.',
+  'Щонайменше раз на місяць я дивлюся на цифри й розумію, які дії приводять клієнтів, а які лише забирають час.',
+  'Я прибрав(ла) з роботи дії, які не ведуть до цілі, і фокусуюся тільки на тому, що дає результат.'],
+  risk:"Велика кількість дій без зв'язку з результатом; неможливо визначити, які канали приводять клієнтів; активність залежить від натхнення, щомісяця — старт з нуля.",
+  step:'Встановити одну ціль на 3 місяці, обрати одну модель розвитку та визначити кілька показників для щомісячного контролю.'},
+ {n:'Контент',what:'Цільове призначення, мова клієнта, робота із запереченнями, регулярність',lead:'Здатність контенту вести людину від першого контакту до рішення про покупку.',q:[
+  'Я знаю, навіщо виходить кожна одиниця контенту і до якої дії вона веде аудиторію.',
+  'Мій контент написаний для «ідеального клієнта» і його словами, а не «для всіх» і не професійною мовою.',
+  'Мій контент відпрацьовує сумніви й заперечення клієнтів ще до того, як справа доходить до розмови про ціну.',
+  'Я публікую контент за планом, а не лише тоді, коли є натхнення.'],
+  risk:'Низька впізнаваність або охоплення без конверсії: контент збирає реакції, але не заявки; публікації не складаються в систему.',
+  step:'Розробити контент-стратегію на основі глибинних смислів клієнта — його проблем, бажань і сумнівів. Кожна публікація має конкретне завдання.'},
+ {n:'Упаковка',what:'Профіль, офер, опис продукту, кейси та відгуки',lead:'Наскільки швидко новий відвідувач розуміє цінність вашої пропозиції та довіряє вам.',q:[
+  'Нова людина за 5 секунд у моєму профілі розуміє, хто я, кому допомагаю і з чим.',
+  'У мене є офер: коротке формулювання того, з яким результатом клієнт вийде після роботи зі мною.',
+  'В описі мого продукту видно зрозумілий шлях від проблеми до результату, а не просто кількість лекцій, уроків і перелік інструментів.',
+  'У профілі є кейси та відгуки, в яких мій ідеальний клієнт упізнає себе.'],
+  risk:'Втрата аудиторії на етапі профілю: відвідувачі не розуміють цінності пропозиції; у переписці чують процес замість результату й відповідають «дорого» або «потім».',
+  step:'Переупакувати профіль, продукт і офер під портрет клієнта. Відвідувач має за 5 секунд зрозуміти, що потрапив за адресою.'},
+ {n:'Просування',what:'Джерела клієнтів, план, підготовленість, бюджет і метрики',lead:'Керованість вкладень часу, зусиль і бюджету в залучення нової аудиторії.',q:[
+  'Я знаю, звідки прийшли мої останні 5 клієнтів: з яких постів, ефірів, рекомендацій чи реклами.',
+  'У мене є план просування з конкретними діями на найближчий місяць.',
+  'Перед стартом просування, запуском реклами чи колаборації я знаю, що побачить нова людина і який наступний крок вона зробить.',
+  'Я заздалегідь вирішую, скільки часу та бюджету вкладу в просування і за якими цифрами оціню результат.'],
+  risk:'Обмежений потік: система сформована, але охоплює замало людей, зростання повільне.',
+  step:'Запускати рекламу, колаборації та ефіри з невеликих бюджетів, оцінювати показники та масштабувати ефективні канали.'}
+];
+const ORDER=[0,1,3,2,4]; // послідовність побудови системи
+const LEVELS=[
+ {min:16,n:'Система готова до масштабування',r:'Можна збільшувати вкладення в просування.',cta:'Визначимо канали та бюджет для масштабування'},
+ {min:11,n:'Система працює з перебоями',r:'Спершу доопрацювати критичну зону, потім збільшувати просування.',cta:'Усунемо перебої та визначимо, що стримує стабільний потік'},
+ {min:6,n:'Елементи є, системи немає',r:'Призупинити вкладення в просування, зібрати систему.',cta:'Зберемо наявні елементи в систему, яка приводить клієнтів'},
+ {min:0,n:'Фундамент не сформовано',r:'Почати з бізнес-моделі: що, кому, як і де ви продаєте.',cta:'Сформуємо фундамент системи: бізнес-модель і першочергові кроки'}];
+const status=s=>s==4?{n:'Сформовано',c:'var(--ok)'}:s==3?{n:'Потребує доопрацювання',c:'var(--mid)'}:{n:'Критична зона',c:'var(--bad)'};
+
+function calc(a){
+  const zs=Z.map((z,i)=>a.slice(i*4,i*4+4).reduce((s,v)=>s+(v===1?1:0),0));
+  const t=zs.reduce((x,y)=>x+y,0),lv=LEVELS.find(l=>t>=l.min);
+  const crit=ORDER.filter(i=>zs[i]<=2);
+  let p,mode;
+  if(t<=5){p=0;mode='crit'}
+  else if(crit.length){p=crit[0];mode='crit'}
+  else{const m=Math.min(...zs);p=ORDER.find(i=>zs[i]==m);mode=m==4?'all':'growth'}
+  return{zs,t,idx:t*5,lv,p,mode,others:crit.filter(i=>i!=p),promoOnly:crit.length==1&&crit[0]==4};
+}
+
+/* ===== СТАН ===== */
+const $=id=>document.getElementById(id),KEY='diag-v1';
+const load=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
+const store=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let S=Object.assign({a:Array(20).fill(null),step:0,scr:'intro',done:false,lead:null},load(KEY)||{});
+const save=()=>store(KEY,S);
+const answered=()=>S.a.filter(v=>v!==null).length;
+
+/* UTM з першого входу */
+const UTM_KEYS=['utm_source','utm_medium','utm_campaign','utm_content','utm_term'];
+let utm=load('diag-utm');
+if(!utm){const q=new URLSearchParams(location.search);utm={};UTM_KEYS.forEach(k=>{if(q.get(k))utm[k]=q.get(k)});utm.first=new Date().toLocaleString('uk-UA');store('diag-utm',utm)}
+
+/* ===== АНАЛІТИКА ===== */
+window.dataLayer=window.dataLayer||[];
+let consent=load('diag-consent');
+function track(ev,p={}){
+  dataLayer.push({event:ev,...p});
+  if(consent!==true)return;
+  if(window.gtag&&CONFIG.ga)gtag('event',ev,p);
+  if(window.fbq&&CONFIG.pixel){ev=='lead'?fbq('track','Lead',p):fbq('trackCustom',ev,p)}
+}
+function loadAnalytics(){
+  if(CONFIG.ga){const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+encodeURIComponent(CONFIG.ga);document.head.appendChild(s);window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config',CONFIG.ga)}
+  if(CONFIG.pixel){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init',CONFIG.pixel);fbq('track','PageView')}
+}
+if(CONFIG.ga||CONFIG.pixel){if(consent===true)loadAnalytics();else if(consent===null)$('cookie').hidden=false}
+
+/* ===== ЕКРАНИ ===== */
+const app=$('app');
+const barRow=(name,s,max,label)=>{const st=status(s);return `<div class="bar"><span>${name}</span><span><em>${s} / ${max}</em>${label?' · '+st.n:''}</span><i><b style="width:${s/max*100}%;background:${st.c}"></b></i></div>`};
+
+function show(scr,focus=true){
+  S.scr=scr;save();
+  if(scr=='intro')intro();else if(scr=='step')step();else if(scr=='calc')calcScreen();else if(scr=='report')report();else if(scr=='sent')sent();
+  scrollTo(0,0);
+  if(focus){const h=app.querySelector('[tabindex="-1"]');h&&h.focus({preventScroll:true})}
+}
+function intro(){
+  app.innerHTML=$('t-intro').innerHTML;
+  $('demo-bars').innerHTML=[[0,2],[1,3],[2,1],[3,2],[4,1]].map(([i,s])=>barRow(Z[i].n,s,4)).join('');
+  $('zone-list').innerHTML=Z.map((z,i)=>`<li><span class="n">${i+1}</span><b>${z.n}</b><em>Критерії ${i*4+1}–${i*4+4}</em><span>${z.what}</span></li>`).join('');
+  if(answered()&&answered()<20)app.querySelectorAll('[data-act=start]').forEach(b=>b.textContent='Продовжити діагностику');
+}
+function step(){
+  const k=S.step,z=Z[k],done=S.a.slice(k*4,k*4+4).every(v=>v!==null);
+  app.innerHTML=`<div class="top glass"><div class="in">
+    <p><span><b>Крок ${k+1} з 5</b> · ${z.n}</span><span>${answered()} з 20</span></p>
+    <div class="prog" aria-hidden="true">${Z.map((_,i)=>`<i><b style="width:${S.a.slice(i*4,i*4+4).filter(v=>v!==null).length*25}%"></b></i>`).join('')}</div>
+  </div></div>
+  <section class="step"><div class="in">
+    <h2 tabindex="-1">${z.n}</h2>
+    <p class="zl">${z.lead}</p>
+    ${k==0?'<p class="hint">Відповідайте «Так», лише коли твердження повністю відповідає вашій ситуації. Сумніваєтеся — обирайте «Ні».</p>':''}
+    <ol class="qs">${z.q.map((t,j)=>{const n=k*4+j,v=S.a[n];return `<li id="q${n}" class="glass${v!==null?' done':''}"><div><span class="c">Критерій ${n+1} з 20</span><p id="qt${n}">${t}</p></div>
+      <div class="yn" role="group" aria-labelledby="qt${n}"><button id="y${n}" data-q="${n}" data-v="1" aria-pressed="${v===1}">Так</button><button id="n${n}" data-q="${n}" data-v="0" aria-pressed="${v===0}">Ні</button></div></li>`}).join('')}</ol>
+  </div></section>
+  <div class="nav glass"><div class="in">
+    <button class="ghost" data-act="back">Назад</button>
+    <small id="need">${done?'':'Дайте відповідь на всі чотири твердження'}</small>
+    <button class="btn" id="next" data-act="next" ${done?'':'disabled'}>${k==4?'Отримати результат':'Далі'}</button>
+  </div></div>`;
+}
+function calcScreen(){
+  app.innerHTML=`<section class="calc"><div class="glass"><h2 tabindex="-1" role="status">Аналізуємо ваші відповіді за 5 зонами...</h2><div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div></div></section>`;
+  setTimeout(()=>{if(S.scr=='calc')show('report')},2400);
+}
+function report(){
+  const R=calc(S.a),pz=Z[R.p];
+  if(!S.done){S.done=true;S.rid=Date.now().toString(36)+Math.random().toString(36).slice(2,7);save();track('quiz_complete',{score:R.t,level:R.lv.n,priority_zone:pz.n});sendResult(R)}
+  const lab=R.mode=='crit'?'Пріоритетна зона':'Точка зростання';
+  const intro=R.mode=='all'?'Усі п\'ять зон сформовано. Наступний крок — масштабування.':R.mode=='growth'?`Критичних зон не виявлено. Точка зростання — ${pz.n}.`:R.promoOnly?'Це найпростіша для виправлення ситуація: система сформована, і вкладення в просування дадуть віддачу.':'Почніть із цієї зони: решта елементів системи спирається на неї, тому вкладення в інші зони окупляться лише після неї.';
+  const st=status(R.zs[R.p]);
+  app.innerHTML=`<section class="res"><div class="in"><div class="res-p glass pad">
+    <div><p class="k">Індекс системності</p><p class="idx">${R.idx} %</p><p class="pts">${R.t} / 20 балів</p></div>
+    <div><h1 tabindex="-1">${R.lv.n}</h1><p class="rec">${R.lv.r}</p></div>
+  </div></div></section>
+  <section class="sec"><div class="in">
+    <div class="glass pad"><h2>Профіль за зонами</h2>
+    <div class="prof" id="prof">${Z.map((z,i)=>barRow(z.n,R.zs[i],4,true).replace(/width:[\d.]+%/,'width:0%')).join('')}</div></div>
+  </div></section>
+  <section class="sec"><div class="in">
+    <div class="pri glass pad">
+      <div class="lab"><span>${lab}</span><h2>${pz.n}</h2>${R.mode=='all'?'':`<span class="tag" style="background:${st.c}">${R.zs[R.p]} / 4 · ${st.n}</span>`}<p>${intro}</p></div>
+      ${R.mode=='all'?`<div><h3>Рекомендований перший крок</h3><p>${R.lv.r}</p></div>`:`<div><h3>Ризики для бізнесу</h3><p>${pz.risk}</p></div><div><h3>Рекомендований перший крок</h3><p>${pz.step}</p></div>`}
+    </div>
+    ${R.others.length?`<p class="others"><b>Інші критичні зони:</b> ${R.others.map(i=>Z[i].n).join(', ')}.</p>`:''}
+  </div></section>
+  <section><div class="in"><p class="concl">Більшість експертів не потребує ще одного навчання чи нових ідей для контенту. Потрібне розуміння, як поєднати наявні елементи в єдину систему.</p></div></section>
+  <section class="offer"><div class="in"><div class="glass pad">
+    <h2>Професійний аудит системи залучення клієнтів</h2>
+    <p>Діагностика визначила пріоритетну зону. Наступний крок — зрозуміти, як саме вона впливає на решту системи і які дії дадуть найбільший результат саме у вашій ніші.</p>
+    <p>На аудиті я проаналізую всі п'ять зон вашого бізнесу та сформую чіткий план: з чого почати, що відкласти і на які показники орієнтуватися.</p>
+    <p>Я допомагаю експертам вибудовувати систему залучення клієнтів без команди, без великої аудиторії та без складних воронок.</p>
+    <ul class="args">
+      <li><b>1</b>Самооцінка показує, де проблема, але не показує, як вона пов'язана з іншими зонами та в якій послідовності її усувати.</li>
+      <li><b>2</b>Ефективність системи визначає її найслабша зона: посилення сильних зон не компенсує слабку.</li>
+      <li><b>3</b>Аудит — це зовнішній експертний погляд і конкретний план дій для вашої ситуації.</li>
+    </ul>
+    <p class="cta-line">${R.lv.cta}</p>
+    <button class="btn" data-act="cta">Записатися на аудит</button>
+    <div id="lead" hidden>${formHTML()}</div>
+  </div></div></section>
+  <div class="in again"><button class="link" data-act="reset">Пройти діагностику повторно</button><span id="confirm" hidden>Усі відповіді буде видалено. <button class="link" data-act="reset-yes"><b>Так, почати заново</b></button> · <button class="link" data-act="reset-no">Скасувати</button></span></div>`;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>app.querySelectorAll('#prof b').forEach((b,i)=>b.style.width=R.zs[i]*25+'%')));
+}
+function formHTML(){
+  const opt=(name,list)=>`<div class="opts" role="radiogroup" aria-labelledby="l-${name}" id="g-${name}">${list.map((o,i)=>`<label><input type="radio" name="${name}" id="${name}-${i}" value="${o}">${o}</label>`).join('')}</div>`;
+  return `<h2 id="lead-t" tabindex="-1" style="margin-top:44px">Заявка на аудит</h2>
+  <p style="margin-top:10px">Результати діагностики буде додано до заявки автоматично.</p>
+  <form id="form" novalidate>
+    <div class="f"><label for="f-name">Ім'я</label><input id="f-name" name="name" autocomplete="name" required><p class="err" id="e-name"></p></div>
+    <div class="f"><label for="f-ig">Нік в Instagram</label><input id="f-ig" name="instagram" placeholder="@nick" autocapitalize="off" autocorrect="off" required><p class="err" id="e-ig"></p></div>
+    <div class="f"><label for="f-contact">Telegram або телефон</label><input id="f-contact" name="contact" placeholder="@nick або +380…" autocapitalize="off" required><p class="err" id="e-contact"></p></div>
+    <div class="f"><label for="f-email">Email <span style="font-weight:400;color:var(--soft)">(необов'язково)</span></label><input id="f-email" name="email" type="email" inputmode="email" autocomplete="email"><p class="err" id="e-email"></p></div>
+    <div class="f"><label for="f-niche">Ніша: з якими запитами працюєте</label><input id="f-niche" name="niche" required><p class="err" id="e-niche"></p></div>
+    <div class="f"><span class="lg" id="l-clients">Кількість нових клієнтів на місяць</span>${opt('clients',['0','1–3','4–10','понад 10'])}<p class="err" id="e-clients"></p></div>
+    <div class="f"><span class="lg" id="l-check">Середній чек основного продукту</span>${opt('check',CONFIG.checks)}<p class="err" id="e-check"></p></div>
+    <div class="f"><label for="f-goal">Головний запит до аудиту <span style="font-weight:400;color:var(--soft)">(необов'язково)</span></label><textarea id="f-goal" name="goal" rows="3"></textarea></div>
+    <div class="f"><label class="consent"><input type="checkbox" id="f-consent"><span>Я погоджуюся на обробку персональних даних відповідно до <button type="button" class="link" data-act="privacy">політики конфіденційності</button></span></label><p class="err" id="e-consent"></p></div>
+    <p class="err" id="e-send" role="alert"></p>
+    <div><button class="btn" id="send" type="submit">Надіслати заявку на аудит</button></div>
+  </form>`;
+}
+function sent(){
+  const L=S.lead||{};
+  app.innerHTML=`<section class="sent"><div class="in"><div class="glass pad">
+    <h1 tabindex="-1">Заявку отримано</h1>
+    <p id="thanks"></p>
+    ${CONFIG.calendar?`<p>Оберіть зручний час для аудиту в календарі.</p><p><a class="btn" href="${encodeURI(CONFIG.calendar)}" target="_blank" rel="noopener">Обрати час</a></p>`:'<p>Я зв\'яжуся з вами в Telegram або Instagram протягом 24 годин, щоб узгодити час.</p>'}
+    ${CONFIG.instagram?`<p><a href="${encodeURI(CONFIG.instagram)}" target="_blank" rel="noopener">Instagram Вікторії Мальцевої</a></p>`:''}
+    ${L.demo?'<p class="demo">Тестовий режим: заявку не надіслано, бо адресу для заявок ще не налаштовано.</p>':''}
+    <p style="margin-top:28px"><button class="ghost" data-act="to-report">Повернутися до звіту</button></p>
+  </div></div></section>`;
+  $('thanks').textContent=L.name?`Дякую, ${L.name}. Результати діагностики додано до заявки.`:'Результати діагностики додано до заявки.';
+}
+
+/* ===== ЗБЕРЕЖЕННЯ РЕЗУЛЬТАТІВ ===== */
+function base(R){
+  const d={result_id:S.rid||'',total:R.t,index:R.idx+' %',level:R.lv.n,priority:Z[R.p].n,answers:S.a.map(v=>v===1?'Так':'Ні').join(', '),page:location.href.split(/[?#]/)[0],ts:new Date().toLocaleString('uk-UA'),first_visit:utm.first||''};
+  Z.forEach((z,i)=>d['z'+(i+1)]=`${R.zs[i]}/4`);
+  UTM_KEYS.forEach(k=>d[k]=utm[k]||'');
+  return d;
+}
+const post=d=>fetch(CONFIG.endpoint,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)});
+function sendResult(R){if(CONFIG.endpoint)post({type:'result',...base(R)}).catch(()=>{})}
+
+/* ===== ФОРМА ===== */
+const RX={email:/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/,ig:/^@?[A-Za-z0-9._]{1,30}$/,tg:/^@?[A-Za-z][A-Za-z0-9_]{4,31}$/,phone:/^\+?[\d\s()-]{9,20}$/};
+function check(){
+  const f=$('form'),v=id=>$(id).value.trim(),radio=n=>(f.querySelector(`input[name=${n}]:checked`)||{}).value||'';
+  const e={};
+  if(!v('f-name'))e.name="Вкажіть ім'я.";
+  if(!v('f-ig'))e.ig='Вкажіть нік в Instagram.';else if(!RX.ig.test(v('f-ig')))e.ig='Перевірте нік: латинські літери, цифри, крапки та підкреслення, наприклад @nick.';
+  const c=v('f-contact');
+  if(!c)e.contact='Вкажіть Telegram або номер телефону.';
+  else if(!(RX.tg.test(c)||(RX.phone.test(c)&&c.replace(/\D/g,'').length>=9)))e.contact='Перевірте формат: @нік у Telegram або номер телефону, наприклад +380 67 000 00 00.';
+  if(v('f-email')&&!RX.email.test(v('f-email')))e.email='Перевірте адресу email.';
+  if(!v('f-niche'))e.niche='Опишіть нішу кількома словами.';
+  if(!radio('clients'))e.clients='Оберіть один варіант.';
+  if(!radio('check'))e.check='Оберіть один варіант.';
+  if(!$('f-consent').checked)e.consent='Потрібна ваша згода, щоб надіслати заявку.';
+  const map={name:'f-name',ig:'f-ig',contact:'f-contact',email:'f-email',niche:'f-niche',clients:'clients-0',check:'check-0',consent:'f-consent'};
+  for(const k in map){$('e-'+k).textContent=e[k]||'';const el=k=='clients'||k=='check'?$('g-'+k):$(map[k]);el.setAttribute('aria-invalid',!!e[k]);if(k!='clients'&&k!='check')$(map[k]).setAttribute('aria-describedby','e-'+k)}
+  const first=Object.keys(map).find(k=>e[k]);
+  if(first){$(map[first]).focus();return null}
+  return{name:v('f-name'),instagram:'@'+v('f-ig').replace(/^@/,''),contact:c,email:v('f-email'),niche:v('f-niche'),clients:radio('clients'),check:radio('check'),goal:v('f-goal')};
+}
+async function submit(ev){
+  ev.preventDefault();
+  const d=check();if(!d)return;
+  const R=calc(S.a),btn=$('send');
+  Object.assign(d,base(R),{type:'lead'});
+  $('e-send').textContent='';btn.disabled=true;btn.textContent='Надсилаємо…';
+  try{
+    if(CONFIG.endpoint)await post(d);
+    track('lead',{level:R.lv.n,priority_zone:Z[R.p].n});
+    S.lead={name:d.name,demo:!CONFIG.endpoint};show('sent');
+  }catch(err){
+    $('e-send').textContent='Не вдалося надіслати заявку. Перевірте інтернет і спробуйте ще раз.';
+    btn.disabled=false;btn.textContent='Надіслати заявку на аудит';
+  }
+}
+
+/* ===== ПОДІЇ ===== */
+const still=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+const zoneSent=new Set();
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  const d=b.dataset,act=d.act;
+  if(d.q){
+    const n=+d.q,k=S.step;S.a[n]=+d.v;save();
+    b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x==b));
+    $('q'+n).classList.add('done');
+    const zoneDone=S.a.slice(k*4,k*4+4).every(v=>v!==null);
+    $('next').disabled=!zoneDone;$('need').textContent=zoneDone?'':'Дайте відповідь на всі чотири твердження';
+    document.querySelector('.top span:last-child').textContent=answered()+' з 20';
+    document.querySelectorAll('.prog b').forEach((x,i)=>x.style.width=S.a.slice(i*4,i*4+4).filter(v=>v!==null).length*25+'%');
+    const nextQ=[...Array(4).keys()].map(j=>k*4+j).find(i=>i>n&&S.a[i]===null);
+    if(nextQ!==undefined)$('q'+nextQ).scrollIntoView({behavior:still()?'auto':'smooth',block:'center'});
+    else if(zoneDone)$('next').focus();
+  }
+  else if(act=='start'){if(!answered())track('quiz_start');S.step=Math.min(4,Math.floor(S.a.findIndex(v=>v===null)/4));if(S.step<0)S.step=0;show('step')}
+  else if(act=='back'){if(S.step>0){S.step--;show('step')}else show('intro')}
+  else if(act=='next'){
+    const k=S.step;if(!zoneSent.has(k)){zoneSent.add(k);track('zone_complete',{zone_number:k+1})}
+    if(k<4){S.step++;show('step')}else show(answered()==20?'calc':'step');
+  }
+  else if(act=='cta'){track('audit_cta_click',{level:calc(S.a).lv.n});$('lead').hidden=false;b.hidden=true;$('lead-t').scrollIntoView({behavior:still()?'auto':'smooth'});$('lead-t').focus({preventScroll:true});$('form').addEventListener('submit',submit)}
+  else if(act=='reset'){$('confirm').hidden=false;b.hidden=true}
+  else if(act=='reset-no'){$('confirm').hidden=true;app.querySelector('[data-act=reset]').hidden=false}
+  else if(act=='reset-yes'){S={a:Array(20).fill(null),step:0,scr:'intro',done:false,lead:null};zoneSent.clear();show('intro')}
+  else if(act=='to-report')show('report');
+  else if(act=='privacy')$('privacy').showModal();
+});
+$('open-privacy').onclick=()=>$('privacy').showModal();
+$('close-privacy').onclick=()=>$('privacy').close();
+$('ck-yes').onclick=()=>{consent=true;store('diag-consent',true);$('cookie').hidden=true;loadAnalytics()};
+$('ck-no').onclick=()=>{consent=false;store('diag-consent',false);$('cookie').hidden=true};
+if(CONFIG.instagram){$('f-insta').href=CONFIG.instagram;$('f-insta').hidden=false}
+
+/* Старт: продовжуємо з того місця, де людина зупинилась */
+if(S.scr=='calc')S.scr=answered()==20?'report':'step';
+if(S.scr=='report'&&answered()<20)S.scr='step';
+if(S.scr=='step'&&!answered())S.scr='intro';
+show(S.scr,false);
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>

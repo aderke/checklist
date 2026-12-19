@@ -6,3 +6,6 @@
 
 Чтобы поменять вопросы, отредактируйте массив `LISTS` в `index.html`.
 Шрифт Onest распространяется по лицензии SIL Open Font License (см. `font-license.txt`).
+
+## Діагностика системи залучення клієнтів
+Отдельное приложение в папке `diagnostyka/`: https://aderke.github.io/checklist/diagnostyka/

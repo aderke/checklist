@@ -1,0 +1,17 @@
+{
+  "id": "./",
+  "name": "Діагностика системи залучення клієнтів",
+  "short_name": "Діагностика",
+  "description": "20 критеріїв, 5 зон бізнесу: оцінка системи залучення клієнтів для експертів.",
+  "lang": "uk",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#edf3fb",
+  "theme_color": "#edf3fb",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icon-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

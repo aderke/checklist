@@ -1,5 +1,5 @@
 /* Офлайн-работа. Сначала берём свежую версию из сети, без сети или при медленной сети показываем сохранённую. */
-const PREFIX = 'gapmap-', CACHE = PREFIX + 'v1';
+const PREFIX = 'gapmap-', CACHE = PREFIX + 'v2';
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'onest-cyrillic.woff2', 'onest-latin.woff2',
   'icon-192.png', 'icon-512.png', 'icon-maskable.png', 'apple-touch-icon.png'];
 
@@ -12,7 +12,7 @@ self.addEventListener('activate', e => e.waitUntil(
 
 self.addEventListener('fetch', e => {
   const r = e.request;
-  if (r.method !== 'GET' || !r.url.startsWith(self.registration.scope)) return;
+  if (r.method !== 'GET' || !r.url.startsWith(self.registration.scope) || r.url.startsWith(self.registration.scope + 'diagnostyka/')) return;
   const key = r.mode === 'navigate' ? './' : r;
   const net = fetch(r.url, {cache: 'no-cache'}).then(async res => {
     if (res.ok) await (await caches.open(CACHE)).put(key, res.clone());
